@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AI Chat · ARIA</title>
+<link rel="stylesheet" href="css/global.css"/>
+<link rel="stylesheet" href="css/chat.css"/>
+</head>
+<body>
+<div class="app">
+  <main class="main">
+    <div class="topbar"><div><h1>AI Chat</h1><div class="sub">Talk to ARIA — your health companion</div></div>
+      <div class="vitstrip"><span class="pill teal mono">♥ 72 BPM</span><span class="pill amber mono">AQI 142</span></div>
+    </div>
+    <div class="chat-grid">
+      <section class="glass card chat-pane">
+        <header class="chat-head">
+          <div class="row gap12 center">
+            <div class="aria-avatar">✦</div>
+            <div><div class="ariaName">ARIA</div><div class="ariaSt"><span class="livedot"></span> Online · Listening</div></div>
+          </div>
+          <div class="row gap8">
+            <div class="lang-toggle"><button class="active" data-l="EN">EN</button><button data-l="हि">हि</button><button data-l="த">த</button></div>
+            <button class="ic-btn" id="attachBtn" title="Attach">📎</button>
+            <button class="ic-btn" onclick="clearChat()" title="Clear">🗑</button>
+          </div>
+        </header>
+        <div class="dropzone" id="dropzone">
+          <div>📂 Drop files here or click to browse</div>
+          <small>JPG · PNG · PDF · DOCX (max 10MB)</small>
+          <input type="file" id="fileInput" hidden multiple accept="image/*,.pdf,.doc,.docx"/>
+        </div>
+        <div class="messages scrollarea" id="messages"></div>
+        <div class="composer">
+          <button class="ic-btn" onclick="document.getElementById('attachBtn').click()">📎</button>
+          <textarea id="composer" placeholder="Type your message..." rows="1"></textarea>
+          <button class="send" id="sendBtn">↑</button>
+        </div>
+      </section>
+
+      <aside class="ctx-pane">
+        <div class="glass card mini">
+
+  <div class="htitle">
+    Today
+  </div>
+
+  <div class="row between mt8">
+    <span id="locationText">
+      📍 Detecting...
+    </span>
+
+    <span
+      class="mono"
+      id="temperatureText"
+    >
+      --
+    </span>
+  </div>
+
+  <div class="row between mt8">
+    <span>AQI</span>
+
+    <span
+      class="badge amber"
+      id="aqiText"
+    >
+      Loading...
+    </span>
+  </div>
+
+  <div class="row between mt8">
+    <span>UV Index</span>
+
+    <span
+      class="mono"
+      id="uvText"
+    >
+      --
+    </span>
+  </div>
+
+</div>
+        <div class="glass card mini">
+          <div class="htitle">Recent Memory</div>
+          <div class="mini-log"><span class="dot" style="background:#ff5252"></span> Headache 2h ago</div>
+          <div class="mini-log"><span class="dot" style="background:#4a9eff"></span> Water · 4h ago</div>
+          <div class="mini-log"><span class="dot" style="background:#b388ff"></span> Mood: focused · 6h ago</div>
+        </div>
+        <div class="glass card mini">
+          <div class="htitle">Quick Log</div>
+          <div class="ql-grid">
+            <button class="ql" data-t="💧 Water">💧<span>Water</span></button>
+            <button class="ql" data-t="🍽 Meal">🍽<span>Meal</span></button>
+            <button class="ql" data-t="🤒 Symptom">🤒<span>Symptom</span></button>
+            <button class="ql" data-t="😌 Mood">😌<span>Mood</span></button>
+            <button class="ql" data-t="💊 Meds">💊<span>Meds</span></button>
+            <button class="ql" data-t="💤 Sleep">💤<span>Sleep</span></button>
+          </div>
+        </div>
+        <a href="voice.html" class="btn btn-primary btn-block">Switch to Voice Mode →</a>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="js/global.js"></script>
+<script src="js/api.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Settings · ARIA</title><link rel="stylesheet" href="css/global.css"/><link rel="stylesheet" href="css/settings.css"/></head>
+<body><div class="app"><main class="main">
+<div class="topbar"><div><h1>Settings</h1><div class="sub">Personalize your ARIA experience</div></div></div>
+
+<div class="set-grid">
+  <nav class="set-nav glass card">
+    <a href="#profile" class="set-link active">👤 Profile</a>
+    <a href="#health" class="set-link">❤️ Health</a>
+    <a href="#prefs" class="set-link">🔔 Preferences</a>
+    <a href="#lang" class="set-link">🌐 Language</a>
+    <a href="#privacy" class="set-link">🔒 Privacy</a>
+    <a href="#data" class="set-link">📊 Data</a>
+  </nav>
+
+  <div class="set-content">
+    <section id="profile" class="glass card mb24">
+      <h3 class="mb16">Profile</h3>
+      <div class="row gap16 mb16"><div class="big-av" id="bigAv">A</div>
+        <div><div style="font-size:18px;font-family:'Space Grotesk'" id="profName">Aryan Mehra</div>
+        <div style="color:var(--text-secondary);font-size:13px" id="profEmail">aryan@example.com</div>
+        <div class="badge teal mt8">PRO PLAN</div></div></div>
+      <div class="grid g2">
+        <div><label class="label">Full Name</label><input class="input" id="iName"/></div>
+        <div><label class="label">Email</label><input class="input" id="iEmail"/></div>
+        <div><label class="label">Age</label><input class="input" type="number" value="28"/></div>
+        <div><label class="label">Gender</label><select class="select"><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div><label class="label">City</label><input class="input" value="Mumbai"/></div>
+        <div><label class="label">Phone</label><input class="input" value="+91 98XXX 12345"/></div>
+      </div>
+      <button class="btn btn-primary mt16" onclick="saveProfile()">Save Profile</button>
+    </section>
+
+    <section id="health" class="glass card mb24">
+      <h3 class="mb16">Health Profile</h3>
+      <div class="grid g2">
+        <div><label class="label">Height (cm)</label><input class="input" value="174"/></div>
+        <div><label class="label">Weight (kg)</label><input class="input" value="72"/></div>
+        <div><label class="label">Blood Group</label><select class="select"><option>O+</option><option>A+</option><option>B+</option><option>AB+</option><option>O-</option><option>A-</option><option>B-</option><option>AB-</option></select></div>
+        <div><label class="label">Allergies</label><input class="input" placeholder="None" value="Pollen, Dust"/></div>
+      </div>
+      <label class="label mt16">Chronic Conditions</label>
+      <textarea class="textarea" rows="2" placeholder="None"></textarea>
+      <label class="label mt16">Current Medications</label>
+      <textarea class="textarea" rows="2" placeholder="Vitamin D3, Iron supplement"></textarea>
+    </section>
+
+    <section id="prefs" class="glass card mb24">
+      <h3 class="mb16">Preferences</h3>
+      <div class="set-row"><span>Voice mode auto-listen</span><label class="toggle"><input type="checkbox" checked><span class="slider"></span></label></div>
+      <div class="set-row"><span>Daily morning briefing</span><label class="toggle"><input type="checkbox" checked><span class="slider"></span></label></div>
+      <div class="set-row"><span>Weekly health summary email</span><label class="toggle"><input type="checkbox" checked><span class="slider"></span></label></div>
+      <div class="set-row"><span>Dark mode (always on)</span><label class="toggle"><input type="checkbox" checked disabled><span class="slider"></span></label></div>
+      <div class="set-row"><span>Sound effects</span><label class="toggle"><input type="checkbox"><span class="slider"></span></label></div>
+    </section>
+
+    <section id="lang" class="glass card mb24">
+      <h3 class="mb16">Language & Region</h3>
+      <div class="grid g2">
+        <div><label class="label">Interface Language</label><select class="select"><option>English</option><option>हिंदी (Hindi)</option><option>தமிழ் (Tamil)</option></select></div>
+        <div><label class="label">Voice Language</label><select class="select"><option>English (India)</option><option>Hindi</option><option>Tamil</option></select></div>
+        <div><label class="label">Units</label><select class="select"><option>Metric (kg, cm, °C)</option><option>Imperial (lb, in, °F)</option></select></div>
+        <div><label class="label">Time Zone</label><select class="select"><option>Asia/Kolkata (IST)</option></select></div>
+      </div>
+    </section>
+
+    <section id="privacy" class="glass card mb24">
+      <h3 class="mb16">Privacy & Security</h3>
+      <div class="set-row"><span>Two-factor authentication</span><label class="toggle"><input type="checkbox" checked><span class="slider"></span></label></div>
+      <div class="set-row"><span>Share anonymized data for research</span><label class="toggle"><input type="checkbox"><span class="slider"></span></label></div>
+      <div class="set-row"><span>Allow voice recordings stored on device only</span><label class="toggle"><input type="checkbox" checked><span class="slider"></span></label></div>
+      <button class="btn mt16" onclick="ARIA.toast('Password reset link sent')">Change Password</button>
+    </section>
+
+    <section id="data" class="glass card mb24">
+      <h3 class="mb16">Data Management</h3>
+      <div class="set-row"><span>Export all your health data (JSON)</span><button class="btn" onclick="ARIA.toast('Export started — email when ready')">Export</button></div>
+      <div class="set-row"><span>Download voice transcripts</span><button class="btn" onclick="ARIA.toast('Preparing download')">Download</button></div>
+      <div class="set-row"><span style="color:var(--vital-red)">Delete account permanently</span><button class="btn btn-danger" onclick="if(confirm('This cannot be undone. Continue?'))ARIA.toast('Account deletion requested','error')">Delete</button></div>
+    </section>
+  </div>
+</div>
+</main></div>
+<script src="js/global.js"></script><script src="js/settings.js"></script></body></html>

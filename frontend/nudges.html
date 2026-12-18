@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Nudges · ARIA</title>
+<link rel="stylesheet" href="css/global.css"/>
+<link rel="stylesheet" href="css/nudges.css"/>
+</head>
+<body>
+<div class="app"><main class="main">
+  <div class="topbar"><div><h1>Nudge Manager</h1><div class="sub">Smart, contextual reminders that learn from you</div></div></div>
+
+  <h3 class="section-title">Active Nudges</h3>
+  <div id="nudgeList" class="mb24"></div>
+
+  <section class="glass card mb24">
+    <h3 class="mb16">Today's Schedule</h3>
+    <div class="day-timeline" id="dayTimeline"></div>
+  </section>
+
+  <div class="grid g2 mb24">
+    <section class="glass card">
+      <h3 class="mb16">Smart Settings</h3>
+      <div class="set-row"><span>Hydration reminders</span><label class="toggle"><input type="checkbox" checked><span class="slider"></span></label></div>
+      <div class="set-row"><span>Medication alerts</span><label class="toggle"><input type="checkbox" checked><span class="slider"></span></label></div>
+      <div class="set-row"><span>AQI warnings</span><label class="toggle"><input type="checkbox" checked><span class="slider"></span></label></div>
+      <div class="set-row"><span>Symptom follow-up</span><label class="toggle"><input type="checkbox" checked><span class="slider"></span></label></div>
+      <div class="set-row"><span>Weekly summary</span><label class="toggle"><input type="checkbox"><span class="slider"></span></label></div>
+      <div class="mt16"><div class="label">Frequency</div>
+        <div class="freq-grid">
+          <button class="freq" data-f="Light">🌱<span>Light</span></button>
+          <button class="freq active" data-f="Balanced">⚖<span>Balanced</span></button>
+          <button class="freq" data-f="Proactive">🚀<span>Proactive</span></button>
+        </div>
+      </div>
+      <div class="mt16">
+        <div class="row between"><div class="label">Quiet hours</div><label class="toggle"><input type="checkbox" id="qhToggle" checked><span class="slider"></span></label></div>
+        <div class="row gap12 mt8" id="qhTimes"><input class="input" type="time" value="22:30"/><span style="color:var(--text-muted)">to</span><input class="input" type="time" value="07:00"/></div>
+      </div>
+      <button class="btn btn-primary btn-block mt16" onclick="ARIA.toast('Settings saved ✓')">Save Settings</button>
+    </section>
+
+    <section class="glass card">
+      <div class="row between mb16"><h3>Nudge History</h3>
+        <button class="btn" onclick="document.getElementById('hist').classList.toggle('show')">Show History</button>
+      </div>
+      <div class="hist" id="hist">
+        <table class="hist-tbl">
+          <thead><tr><th>Type</th><th>Message</th><th>Sent</th><th>Status</th></tr></thead>
+          <tbody id="histBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main></div>
+<script src="js/global.js"></script>
+<script src="js/api.js"></script>
+<script src="js/nudges.js"></script>
+</body></html>

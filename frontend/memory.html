@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Health Memory · ARIA</title>
+<link rel="stylesheet" href="css/global.css"/>
+<link rel="stylesheet" href="css/memory.css"/>
+</head>
+<body>
+<div class="app"><main class="main">
+  <div class="topbar"><div><h1>Health Memory</h1><div class="sub">Your complete health timeline — every moment remembered</div></div>
+    <button class="btn btn-primary" onclick="document.getElementById('addModal').classList.add('open')">+ Add Log</button>
+  </div>
+
+  <section class="glass card mb24">
+    <div class="row gap12 mb16">
+      <div class="input-wrap" style="flex:1;min-width:200px"><span class="ico">⌕</span>
+        <input class="input" id="searchInput" placeholder="Search your health memory..."/>
+      </div>
+      <select class="select" id="sortSel" style="max-width:180px">
+        <option>Newest first</option><option>Oldest first</option><option>By severity</option>
+      </select>
+    </div>
+    <div class="filter-chips" id="filters">
+      <button class="chip active" data-f="all">All</button>
+      <button class="chip" data-f="symptom">Symptoms</button>
+      <button class="chip" data-f="habit">Habits</button>
+      <button class="chip" data-f="mood">Mood</button>
+      <button class="chip" data-f="medication">Medication</button>
+      <button class="chip" data-f="milestone">Milestones</button>
+    </div>
+  </section>
+
+  <div class="grid g4 mb24">
+    <div class="glass card stat"><div class="vh">TOTAL RECORDS</div><div class="vv mono" id="s1">0</div></div>
+    <div class="glass card stat"><div class="vh">THIS WEEK</div><div class="vv mono" id="s2">0</div></div>
+    <div class="glass card stat"><div class="vh">SYMPTOMS · 30D</div><div class="vv mono" id="s3">0</div></div>
+    <div class="glass card stat"><div class="vh">STREAK 🔥</div><div class="vv mono" id="s4">0</div></div>
+  </div>
+
+  <div class="timeline" id="timeline"></div>
+</main></div>
+
+<div class="modal-back" id="addModal">
+  <div class="glass modal" style="position:relative">
+    <button class="close" onclick="document.getElementById('addModal').classList.remove('open')">×</button>
+    <h3>Add Health Log</h3>
+    <div class="type-grid">
+      <button class="t-btn active" data-type="symptom">🤒<span>Symptom</span></button>
+      <button class="t-btn" data-type="habit">💧<span>Habit</span></button>
+      <button class="t-btn" data-type="mood">😌<span>Mood</span></button>
+      <button class="t-btn" data-type="medication">💊<span>Medication</span></button>
+    </div>
+    <textarea class="textarea mt16" id="logDesc" rows="3" placeholder="Describe..."></textarea>
+    <div class="mt16" id="sevWrap"><label class="label">Severity (1–5)</label>
+      <input type="range" min="1" max="5" value="3" id="sev" class="slider-input"/></div>
+    <input class="input mt16" type="datetime-local" id="logDt"/>
+    <button class="btn btn-primary btn-block mt16" id="saveLog">Save to Memory</button>
+  </div>
+</div>
+<script src="js/global.js"></script>
+<script src="js/memory.js"></script>
+</body></html>

@@ -1,0 +1,35 @@
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 16px;border-radius:var(--radius-pill);background:rgba(255,255,255,.04);border:1px solid var(--glass-border);color:var(--text-secondary);font-size:13px;cursor:pointer;font-family:'Outfit'}
+.chip.active{background:rgba(0,212,200,.15);color:var(--vital-teal);border-color:var(--vital-teal)}
+.chip:hover{color:var(--text-primary)}
+.stat{padding:18px}
+.stat .vh{font-size:10px;color:var(--text-muted);letter-spacing:.1em}
+.stat .vv{font-size:34px;color:var(--vital-teal);margin-top:6px}
+
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:"";position:absolute;left:8px;top:30px;bottom:30px;width:2px;background:linear-gradient(180deg,var(--vital-teal),transparent);box-shadow:0 0 8px rgba(0,212,200,.4)}
+.t-group{margin-bottom:30px}
+.t-group h4{font-size:13px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;font-family:'Space Grotesk'}
+.t-entry{position:relative;margin-bottom:14px;animation:fadeUp .3s}
+.t-entry::before{content:"";position:absolute;left:-28px;top:18px;width:18px;height:2px;background:var(--vital-teal)}
+.t-entry::after{content:"";position:absolute;left:-32px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--bg-elevated);border:2px solid var(--vital-teal);box-shadow:0 0 8px var(--vital-teal)}
+.t-card{padding:16px 18px;border-radius:14px;background:var(--glass-bg);border:1px solid var(--glass-border);border-left:3px solid var(--vital-teal);transition:all .2s;backdrop-filter:blur(14px)}
+.t-card:hover{transform:translateX(4px);box-shadow:var(--glow-teal)}
+.t-card.symptom{border-left-color:var(--vital-red)}.t-card.symptom:hover{box-shadow:var(--glow-red)}
+.t-card.habit{border-left-color:var(--vital-teal)}
+.t-card.mood{border-left-color:var(--vital-purple)}
+.t-card.medication{border-left-color:var(--vital-amber)}
+.t-card.milestone{border-left-color:var(--vital-green)}
+.t-card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.t-card .ico{font-size:18px;margin-right:8px}
+.t-card .ts{font-family:'JetBrains Mono';font-size:11px;color:var(--text-muted)}
+.t-card .desc{font-size:14px;color:var(--text-primary)}
+.t-card .sev{display:inline-flex;gap:3px;margin-top:8px}
+.t-card .sev i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.1)}
+.t-card .sev i.on{background:var(--vital-red);box-shadow:0 0 6px var(--vital-red)}
+
+.type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.t-btn{background:rgba(255,255,255,.04);border:1px solid var(--glass-border);color:var(--text-primary);border-radius:12px;padding:14px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:24px;font-family:'Outfit'}
+.t-btn span{font-size:12px;color:var(--text-secondary)}
+.t-btn.active{background:rgba(0,212,200,.12);border-color:var(--vital-teal);color:var(--vital-teal)}
+.slider-input{width:100%;accent-color:var(--vital-teal);margin-top:8px}

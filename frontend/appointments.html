@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Appointments · ARIA</title><link rel="stylesheet" href="css/global.css"/><link rel="stylesheet" href="css/appointments.css"/></head>
+<body><div class="app"><main class="main">
+<div class="topbar"><div><h1>Appointments</h1><div class="sub">Book and manage doctor visits</div></div></div>
+
+<div class="grid g2 mb24">
+<section class="glass card">
+<div class="row between mb16"><h3 id="calMonth">—</h3>
+<div class="row gap8"><button class="btn" onclick="moveMonth(-1)">‹</button><button class="btn" onclick="moveMonth(1)">›</button></div></div>
+<div class="cal-head"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+<div class="cal-grid" id="calGrid"></div>
+</section>
+
+<section class="glass card">
+<h3 class="mb16">Upcoming · <span id="dayLabel" class="mono" style="color:var(--vital-teal);font-size:14px">Today</span></h3>
+<div id="apptList"></div>
+</section>
+</div>
+
+<section class="glass card mb24">
+<h3 class="mb16">Book New Appointment</h3>
+<div class="grid g2">
+<div><label class="label">Specialization</label>
+<select class="select" id="spec"><option>General</option><option>Cardiologist</option><option>Pulmonologist</option><option>Dermatologist</option><option>Neurologist</option><option>Psychiatrist</option></select></div>
+<div><label class="label">Doctor</label><select class="select" id="doc"></select></div>
+<div><label class="label">Date</label><input type="date" class="input" id="bDate"/></div>
+<div><label class="label">Type</label>
+<div class="row gap8"><label class="radio"><input type="radio" name="type" value="In-Person" checked/> In-Person</label><label class="radio"><input type="radio" name="type" value="Video Call"/> Video Call</label></div></div>
+</div>
+<div class="mt16"><label class="label">Time Slot</label>
+<div class="slots" id="slots"></div></div>
+<div class="mt16"><label class="label">Notes</label><textarea class="textarea" id="notes" rows="2" placeholder="Any concerns to share..."></textarea></div>
+<button class="btn btn-primary mt16" id="bookBtn">Book Appointment →</button>
+</section>
+
+<section class="glass card">
+<div class="row between mb16"><h3>Past Appointments</h3></div>
+<div id="past"></div>
+</section>
+</main></div>
+<div class="modal-back" id="okModal"><div class="glass modal" style="position:relative;text-align:center">
+<div style="font-size:60px">✓</div><h3>Appointment Booked!</h3><p id="okText" style="color:var(--text-secondary);margin-top:8px"></p>
+<button class="btn btn-primary mt16" onclick="document.getElementById('okModal').classList.remove('open')">Done</button>
+</div></div>
+<script src="js/global.js"></script><script src="js/appointments.js"></script></body></html>

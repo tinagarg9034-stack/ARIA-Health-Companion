@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Lab Reports · ARIA</title><link rel="stylesheet" href="css/global.css"/><link rel="stylesheet" href="css/lab.css"/></head>
+<body><div class="app"><main class="main">
+<div class="topbar"><div><h1>Lab Reports</h1><div class="sub">Upload, analyze, and book lab tests</div></div></div>
+
+<section class="glass card mb24">
+<h3 class="mb16">Upload a Report</h3>
+<div class="dropbox" id="drop">
+  <div style="font-size:40px">⬆</div>
+  <div style="font-family:'Space Grotesk';font-size:18px;margin-top:8px">Drop your lab report here</div>
+  <div style="color:var(--text-secondary);margin-top:4px">or click to browse</div>
+  <div style="color:var(--text-muted);font-size:12px;margin-top:14px">Supports: PDF · JPG · PNG · DOCX · Max 10MB</div>
+  <input type="file" id="file" hidden accept=".pdf,.jpg,.png,.docx"/>
+</div>
+<div id="progressWrap" style="display:none;margin-top:14px"><div class="prog"><div class="prog-fill" id="progFill"></div></div><div id="progLabel" class="mono" style="font-size:12px;color:var(--text-muted);margin-top:6px">Uploading...</div></div>
+<div id="analyzed"></div>
+</section>
+
+<section class="glass card mb24">
+<div class="row between mb16"><h3>Your Reports</h3>
+<div class="filter-chips"><button class="chip active" data-f="all">All</button><button class="chip" data-f="Blood">Blood</button><button class="chip" data-f="Urine">Urine</button><button class="chip" data-f="Imaging">Imaging</button><button class="chip" data-f="Prescription">Prescription</button></div>
+</div>
+<div id="reports" class="grid g2"></div>
+</section>
+
+<section class="glass card">
+<h3 class="mb16">Book a Lab Test</h3>
+<div class="grid g2">
+<div><label class="label">Test Type</label><select class="select"><option>Blood Test (CBC)</option><option>Lipid Profile</option><option>Vitamin D</option><option>Thyroid Panel</option><option>Liver Function</option><option>Urine Analysis</option></select></div>
+<div><label class="label">Lab</label><select class="select"><option>Thyrocare · Andheri</option><option>SRL Diagnostics · Bandra</option><option>Metropolis · Powai</option></select></div>
+<div><label class="label">Date</label><input type="date" class="input" id="labDate"/></div>
+<div><label class="label">Home Visit</label><div style="margin-top:8px"><label class="toggle"><input type="checkbox"><span class="slider"></span></label></div></div>
+</div>
+<button class="btn btn-primary mt16" onclick="ARIA.toast('✓ Lab test booked successfully')">Book Lab Test →</button>
+</section>
+</main></div>
+<script src="js/global.js"></script><script src="js/lab.js"></script></body></html>

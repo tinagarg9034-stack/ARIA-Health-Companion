@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Emergency · ARIA</title><link rel="stylesheet" href="css/global.css"/><link rel="stylesheet" href="css/emergency.css"/></head>
+<body><div class="app"><main class="main">
+<div class="topbar"><div><h1>Emergency Detection</h1><div class="sub">ARIA monitors for critical signals 24/7</div></div>
+<span class="pill green mono"><span class="livedot" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#00e676;margin-right:6px"></span> Active</span></div>
+
+<section class="glass card mb24 panic">
+  <div><div class="htitle">EMERGENCY</div><h2 style="font-size:24px">If you need urgent help right now</h2><p style="color:var(--text-secondary);margin-top:6px">Tap to call your local emergency number or notify your contacts.</p></div>
+  <div class="row gap12"><a href="tel:112" class="btn btn-danger">📞 Call 112</a><button class="btn" onclick="ARIA.toast('Notifying emergency contacts...');">📨 Alert Contacts</button></div>
+</section>
+
+<div class="grid g3 mb24">
+  <div class="glass card"><div class="htitle">Last 24h</div><div class="vv mono" style="color:var(--vital-green);font-size:30px;margin-top:6px">0</div><div style="color:var(--text-secondary);font-size:13px">Triggers detected</div></div>
+  <div class="glass card"><div class="htitle">Active monitors</div><div class="vv mono" style="color:var(--vital-teal);font-size:30px;margin-top:6px">7</div><div style="color:var(--text-secondary);font-size:13px">Symptom keywords</div></div>
+  <div class="glass card"><div class="htitle">Contacts</div><div class="vv mono" style="color:var(--vital-blue);font-size:30px;margin-top:6px">3</div><div style="color:var(--text-secondary);font-size:13px">Family · 1 doctor</div></div>
+</div>
+
+<div class="grid g2 mb24">
+<section class="glass card"><h3 class="mb16">Emergency Contacts</h3>
+<div id="contacts"></div>
+<button class="btn mt16" onclick="ARIA.toast('Add contact (demo)')">+ Add Contact</button>
+</section>
+<section class="glass card"><h3 class="mb16">Trigger Settings</h3>
+<div class="set-row"><span>Detect chest pain mentions</span><label class="toggle"><input type="checkbox" checked><span class="slider"></span></label></div>
+<div class="set-row"><span>Detect breathing difficulty</span><label class="toggle"><input type="checkbox" checked><span class="slider"></span></label></div>
+<div class="set-row"><span>Severe headache (5/5)</span><label class="toggle"><input type="checkbox" checked><span class="slider"></span></label></div>
+<div class="set-row"><span>Fall detection</span><label class="toggle"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="set-row"><span>Auto-call on critical</span><label class="toggle"><input type="checkbox"><span class="slider"></span></label></div>
+<button class="btn btn-primary btn-block mt16" onclick="ARIA.toast('Settings saved ✓')">Save</button>
+</section>
+</div>
+
+<section class="glass card"><h3 class="mb16">Recent Triggers</h3>
+<div class="empty">✓ No emergency triggers in the last 30 days. ARIA is watching.</div>
+</section>
+</main></div>
+<script src="js/global.js"></script>
+<script src ="js/api.js"></script>
+<script src="js/emergency.js"></script>
+<script src="js/global.js"></script>
+</body></html>
